@@ -67,4 +67,23 @@ const updateBook = async (req: Request, res: Response) => {
     res.send(book);
 };
 
-export { getBooks, createBook, getBookById, updateBook };
+const deleteBook = async (req: Request, res: Response) => {
+
+    // Extract the document identifier
+    const { id } = req.params;
+
+    // Delete the book document
+    const book = await Book.findByIdAndDelete(id);
+
+    // Handle the document-not-found scenario
+    if (!book) {
+        res.status(404).send({ message: 'Book not found' });
+        return;
+    }
+
+    // Return the HTTP response
+    res.status(200).send({ message: 'Book successfully deleted' });
+
+};
+
+export { getBooks, createBook, getBookById, updateBook, deleteBook };
