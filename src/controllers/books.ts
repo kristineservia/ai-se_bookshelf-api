@@ -24,5 +24,23 @@ const createBook = async (req: Request, res: Response) => {
     res.status(201).send(book);
 };
 
+const getBookById = async (req: Request, res: Response) => {
+    
+    // Extract the document identifier
+    const { id } = req.params;
 
-export { getBooks, createBook };
+    // Retrieve the book document
+    const book = await Book.findById(id);
+
+    // Handle the document-not-found scenario
+    if (!book) {
+        res.status(404).send({ message: 'Book not found' });
+        return;
+    }
+
+    // Return the HTTP response
+    res.send(book);
+};
+
+
+export { getBooks, createBook, getBookById };
