@@ -7,5 +7,22 @@ const getBooks = async (req: Request, res: Response) => {
     res.send(books);
 };
 
+const createBook = async (req: Request, res: Response) => {
+    
+    // Extract the submitted data
+    const { title, genre, year, tags } = req.body;
 
-export { getBooks };
+    // Create the database document
+    const book = await Book.create({
+        title,
+        genre,
+        year,
+        tags
+    });
+
+    // Return the HTTP response
+    res.status(201).send(book);
+};
+
+
+export { getBooks, createBook };
