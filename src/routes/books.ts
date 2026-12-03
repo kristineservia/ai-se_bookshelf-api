@@ -1,10 +1,13 @@
 import { Router } from 'express';
-import { getBooks } from '../controllers/books.js';
+import { getBooks, createBook } from '../controllers/books.js';
 
 
 const router = Router();
 
-//Registered GET route in the Express router
+// Register the GET route in the Express router
 router.get('/', getBooks);
+
+// Register the POST route in the Express router
+router.post('/', createBook);
 
 export default router;
