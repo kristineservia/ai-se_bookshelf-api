@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getBooks, createBook, getBookById } from '../controllers/books.js';
+import { getBooks, createBook, getBookById, updateBook } from '../controllers/books.js';
 
 
 const router = Router();
@@ -12,5 +12,8 @@ router.post('/', createBook);
 
 // Register the dynamic GET route in the Express router
 router.get('/:id', getBookById);
+
+// Register the dynamic PATCH route in the Express router
+router.patch('/:id', updateBook);
 
 export default router;
