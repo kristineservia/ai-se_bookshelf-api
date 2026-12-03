@@ -42,5 +42,29 @@ const getBookById = async (req: Request, res: Response) => {
     res.send(book);
 };
 
+const updateBook = async (req: Request, res: Response) => {
+    
+    // Extract the document identifier
+    const { id } = req.params;
 
-export { getBooks, createBook, getBookById };
+    // Extract the submitted title data
+    const { title } = req.body;
+
+    // Update the book document
+    const book = await Book.findByIdAndUpdate(
+        id,
+        { title },
+        { returnDocument: 'after' }
+    );
+
+    // Handle the document-not-found scenario
+    if (!book) {
+        res.status(404).send({ message: 'Book not found' });
+        return;
+    }
+
+    // Return the HTTP response
+    res.send(book);
+};
+
+export { getBooks, createBook, getBookById, updateBook };
