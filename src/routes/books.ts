@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getBooks, createBook, getBookById, updateBook } from '../controllers/books.js';
+import { getBooks, createBook, getBookById, updateBook, deleteBook } from '../controllers/books.js';
 
 
 const router = Router();
@@ -15,5 +15,8 @@ router.get('/:id', getBookById);
 
 // Register the dynamic PATCH route in the Express router
 router.patch('/:id', updateBook);
+
+// Register the dynamic DELETE route in the Express router
+router.delete('/:id', deleteBook);
 
 export default router;
