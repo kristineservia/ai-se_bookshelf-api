@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import Book from '../models/book.js';
+import mongoose from 'mongoose';
 
 const getBooks = async (req: Request, res: Response) => {
     const books = await Book.find({});
@@ -29,6 +30,11 @@ const getBookById = async (req: Request, res: Response) => {
     // Extract the document identifier
     const { id } = req.params;
 
+    // Validate the document identifier ObjectID
+    if (!mongoose.Types.ObjectId.isValid(String(id))) {
+        return res.status(400).send({ message: 'Invalid ID' });
+    }
+
     // Retrieve the book document
     const book = await Book.findById(id);
 
@@ -46,6 +52,11 @@ const updateBook = async (req: Request, res: Response) => {
     
     // Extract the document identifier
     const { id } = req.params;
+
+    // Validate the document identifier ObjectID
+    if (!mongoose.Types.ObjectId.isValid(String(id))) {
+        return res.status(400).send({ message: 'Invalid ID' });
+    }
 
     // Extract the submitted title data
     const { title } = req.body;
@@ -71,6 +82,11 @@ const deleteBook = async (req: Request, res: Response) => {
 
     // Extract the document identifier
     const { id } = req.params;
+
+    // Validate the document identifier ObjectID
+    if (!mongoose.Types.ObjectId.isValid(String(id))) {
+        return res.status(400).send({ message: 'Invalid ID' });
+    }
 
     // Delete the book document
     const book = await Book.findByIdAndDelete(id);
