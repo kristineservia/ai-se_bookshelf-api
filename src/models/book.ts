@@ -20,6 +20,10 @@ const bookSchema = new mongoose.Schema({
         minlength: 2,
         maxlength: 20,
     }],
+    reviews: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Review',
+    }],
 });
 
 const Book = mongoose.model('Book', bookSchema);
