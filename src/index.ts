@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import bookRoutes from './routes/books.js';
+import reviewRouter from './routes/reviews.js';
 
 const app = express();
 const PORT = 3000;
@@ -11,7 +12,11 @@ mongoose.connect('mongodb://127.0.0.1:27017/bookshelfdb')
 
 app.use(express.json());
 
+// Mount the books router
 app.use('/books', bookRoutes);
+
+// Mount the reviews router
+app.use('/reviews', reviewRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
