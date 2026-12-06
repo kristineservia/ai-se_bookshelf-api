@@ -23,5 +23,14 @@ const createReview = async (req: Request, res: Response) => {
     res.status(201).send(review);
 };
 
+const getReviews = async (req: Request, res: Response) => {
 
-export { createReview };
+    // Retrieve all reviews and populate their book references
+    const reviews = await Review.find({}).populate('book');
+
+    // Return the HTTP response
+    return res.status(200).send(reviews);
+};
+
+
+export { createReview, getReviews };
